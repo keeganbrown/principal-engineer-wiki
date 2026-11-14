@@ -2,7 +2,9 @@
 
 Raw material from Google Research, Google DeepMind, Google Cloud, and the
 Google Developers Blog on engineering with AI assistance and coding agents.
-Gathered 2026-11-14. Nothing here is cited in an article yet. The
+Gathered 2026-11-14. Cited in: agent-autonomy (Díaz, Kern, and Olive);
+technical-debt (Nikolov et al.; Ziftci et al.); metric-fixation (Tabachnyk
+et al., denominators); navigable-codebases (Saccone and Garikapati). The
 counterparts are `anthropic-resources.md` and `openai-resources.md`.
 
 Treat all of it as **vendor accounts**. Google sells Gemini, Antigravity,

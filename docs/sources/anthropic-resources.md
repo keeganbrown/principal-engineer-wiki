@@ -1,8 +1,10 @@
 # Sources: Anthropic's published practice
 
 Raw material from Anthropic's own blog posts, guides, and reports on
-running engineering with coding agents. Gathered 2026-11-13. Nothing here is
-cited in an article yet.
+running engineering with coding agents. Gathered 2026-11-13. Cited in (as
+Anthropic's own account): agent-autonomy (Clinton's two posts: widening per
+task type, shadow mode and red-teaming, "saying no drives shadow adoption",
+credentials injected by a proxy).
 
 Treat all of it as **vendor practitioner accounts**, not research. Anthropic
 sells the tools it describes, the figures are internal and unaudited, and

@@ -7,7 +7,7 @@
 - [ ] Yes, as long as the `.env` file is listed in `.gitignore`.
 - [ ] No; deny rules only work when they live in a personal file.
 
-**Why:** The deny rule stops the agent's file tools, not its commands. Keeping secrets truly out of reach takes a sandbox, or not having the file in the agent's environment. See [[shared-agent-configuration]] and [[agent-guardrails]].
+**Why:** The deny rule stops the agent's file tools, not its commands. Keeping secrets out of reach means not having the file in the agent's environment at all, and injecting credentials from outside it. See [[shared-agent-configuration]] and [[agent-guardrails]].
 
 ## What belongs in a team's checked-in coding-agent configuration?
 

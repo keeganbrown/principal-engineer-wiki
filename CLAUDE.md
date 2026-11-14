@@ -245,8 +245,8 @@ Decided after the first full review (`reviews/2026-11-01-full-wiki.md`):
   | Feedback loops for agents | `feedback-loops-for-agents` |
   | Plan-first agent workflow, task sizing | `spec-first-agent-tasks` |
   | Ownership and review of agent output | `reviewing-ai-generated-code` |
-  | Agent permissions, sandboxing, prompt injection | `agent-guardrails` |
-  | Approval policies, earned autonomy, AI approvers | `agent-autonomy` |
+  | Sandboxing, prompt injection, least access for agents | `agent-guardrails` |
+  | Agent permissions and approval policies, earned autonomy, AI approvers | `agent-autonomy` |
   | Dev containers, environment as code | `reproducible-dev-environments` |
   | Hooks, reusable commands, tool connections (MCP) | `shared-agent-configuration` |
   | Unattended agent runs: stop condition, budget, handoff | `feedback-loops-for-agents` (sandboxing them: `agent-guardrails`) |

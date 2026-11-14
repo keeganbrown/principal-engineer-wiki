@@ -29,7 +29,7 @@ A **secrets manager** holds secrets encrypted, controls who may read each one, a
 - **Scope each secret narrowly.** Use one credential per service and environment, with only the permissions it needs ([[threat-modeling]] covers least privilege). A shared "production key" turns every leak into a total one.
 - **Make rotation routine.** Automate it, and let old and new versions both work during a short overlap so callers can switch without an outage. A rotation you've never run is a plan, not a capability.
 - **Scan for leaks.** Run a secret scanner as a pre-commit hook and in CI, and scrub tokens from logs ([[observability]]). Scanners miss custom formats and raise false alarms, so treat them as a net, not a guarantee.
-- **Keep secrets out of agents' reach.** A coding agent can read environment variables and files in its workspace; give tool connections their own credentials outside it ([[agent-guardrails]]).
+- **Never let a coding agent hold a secret.** An agent can read every environment variable and file in its workspace. Keep credentials out of it entirely and inject each one outside the agent, only into the step that needs it, such as a proxy that adds a token to a git push ([[agent-autonomy]], [[agent-guardrails]]).
 - **Plan for the manager being down.** Cache secrets at startup so running services survive an outage of the manager. Cached values don't pick up a rotation until they refresh, so keep the overlap longer than the refresh interval.
 
 ## Example
@@ -58,5 +58,6 @@ A local prototype that talks only to fakes, with no real credentials, needs none
 - [[infrastructure-as-code]] — state files often hold secrets in plain text.
 - [[containers-and-kubernetes]] — inject secrets at run time instead of baking them into images.
 - [[agent-guardrails]] — keeping credentials away from coding agents.
+- [[agent-autonomy]] — what coding agents may do on their own, with no secrets in reach.
 - [[observability]] — scrub secrets from logs and traces at the source.
 - [[reproducible-dev-environments]] — environments defined as code without credentials baked in.

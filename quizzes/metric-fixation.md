@@ -31,7 +31,7 @@
 
 - [x] What each counts in the total, such as whether pasted code is included.
 - [ ] Which company has the larger engineering team and the bigger codebase.
-- [ ] Whether the numbers came from each company's most recent quarter.
+- [ ] Whether both were measured in the same quarter; that settles it.
 - [ ] Nothing; a higher share of AI-written code means the tools work better.
 
-**Why:** The same month at Google reads 28.7% or 70.6% depending on whether pasted code counts in the denominator. Ask what's counted before comparing. See [[metric-fixation]].
+**Why:** The same month at Google reads 28.7% or 70.6% depending on whether pasted code counts in the denominator. Ask what's counted before comparing; a matching time period doesn't fix a different definition. See [[metric-fixation]].

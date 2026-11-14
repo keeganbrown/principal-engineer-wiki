@@ -2,7 +2,8 @@
 
 Raw material from OpenAI's guides, docs, and alignment-blog posts on
 running engineering with coding agents (Codex). Gathered 2026-11-13.
-Nothing here is cited in an article yet. The Anthropic counterpart is
+Cited in (as OpenAI's own account): agent-autonomy (Trębacz et al.,
+auto-review of agent actions). The Anthropic counterpart is
 `anthropic-resources.md`.
 
 Treat all of it as **vendor practitioner accounts**, not research. OpenAI
