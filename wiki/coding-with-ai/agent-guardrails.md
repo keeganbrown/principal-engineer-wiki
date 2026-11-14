@@ -28,7 +28,7 @@ The key threat is **prompt injection**: text in the agent's input — a README, 
 
 ## How to apply it
 
-- **Start restrictive and widen on evidence.** Allow read-only commands and your test and lint commands by default. Require approval for anything that installs, deletes, pushes, or deploys. Widen only when the approval requests are clearly noise. Allowing `make test` means allowing anything the agent puts in the tests or the Makefile, so the allow list only reduces interruptions; the sandbox is what limits damage.
+- **Start restrictive and widen on evidence.** Deciding which actions run freely, ask first, or are blocked is an approval policy ([[agent-autonomy]]). Remember that allowing `make test` means allowing anything the agent puts in the tests or the Makefile, so the allow list only reduces interruptions; the sandbox is what limits damage.
 - **Run unattended agents in a sandbox.** Fully autonomous runs belong in a container or virtual machine that sees only the repository, with no production credentials and only the network access the task needs. A container shares the host's kernel, so it isolates less than a virtual machine: never mount the Docker socket into it, and prefer a virtual machine for untrusted content. Give it a stop condition too ([[feedback-loops-for-agents]]).
 - **Break the trifecta deliberately.** If the agent must read untrusted content, keep secrets out of its environment *or* cut its outbound network. This is hard: for most coding agents the private repository *is* the private data, and an allowlisted host such as a package registry can still carry data out. Treat a network allowlist as narrowing the leak path, not closing it, and keep what's at stake small.
 - **Keep production credentials away from agents.** Agents work against development and test environments. Changes reach production through the same reviewed pipeline as human changes ([[continuous-delivery]]).
@@ -52,7 +52,7 @@ Each has a cost: the port is one more abstraction, the sandbox blocks some tools
 
 ## Common traps
 
-- **Approving every prompt on autopilot.** By the fiftieth "allow this command?" people click yes unread; fix the allow list.
+- **Approving every prompt on autopilot.** By the fiftieth "allow this command?" people click yes unread; fix the policy ([[agent-autonomy]]).
 - **Running "skip all permissions" mode on your laptop.** In that mode the agent runs every command without asking. Full autonomy is reasonable inside a disposable sandbox and reckless on a machine with your credentials.
 - **Trusting the agent to spot injection.** Models resist injected instructions better each year, but none does so reliably. Design as if the injection works.
 - **Secrets in the agent's environment variables.** Anything in the agent's shell environment can end up in its output, logs, or requests. Credentials for a tool connection belong in that tool's process or a secrets manager, where the agent can use the tool without reading the token ([[shared-agent-configuration]], [[secrets-management]]).
@@ -65,6 +65,7 @@ A disposable environment with nothing valuable in it — a fresh container, a sc
 ## Related
 
 - [[agent-instruction-files]] — for advice; guardrails are for rules that must hold.
+- [[agent-autonomy]] — which actions run freely, ask, or are blocked, and how that widens.
 - [[hexagonal-architecture]] — ports make destructive operations swappable for fakes in tests.
 - [[reviewing-ai-generated-code]] — the human check on what the agent produced.
 - [[paved-roads]] — a shared, pre-configured sandbox is the easy, safe default.

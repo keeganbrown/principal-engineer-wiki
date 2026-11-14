@@ -29,6 +29,7 @@ Spotting it:
 - **The number moves but the outcome doesn't.** Coverage is up and incidents aren't down; velocity is up and customers see nothing new.
 - **People talk about hitting the number, not the goal.** "We need two more points this sprint" is a target talking.
 - **Definitions start to shift.** Bugs get relabeled as feature requests; incidents get split or merged to fit a count.
+- **The headline number has no stated denominator.** "Share of code written by AI" depends on what's counted. A 2026 Google paper on its internal editor reports 28.7% for one month when pasted code counts in the total, and 70.6% for the same month when it doesn't. Ask what's in the denominator before comparing two such numbers.
 
 Climbing out:
 

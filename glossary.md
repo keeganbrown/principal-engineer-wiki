@@ -11,6 +11,7 @@ alphabetical under each letter; the linter checks the format.
 - **Aggregate** — In domain-driven design, a cluster of objects that is changed as one unit through a single root object, which enforces the rules. See [[domain-driven-design]].
 - **Antipattern** — A common response to a problem that looks reasonable but reliably makes things worse, with a known better alternative. See [[big-ball-of-mud]] for the classic example.
 - **API gateway** — One entry point in front of many services that handles routing, authentication, and rate limits for them. See [[strangler-fig]].
+- **Approval policy** — Which of a coding agent's actions run freely, which wait for a person, and which are blocked, sorted by how much damage each could do. See [[agent-autonomy]].
 - **Architecture decision record (ADR)** — A short document that records one decision, its context, and its consequences. See [[architecture-decision-records]].
 - **At-least-once delivery** — Every message is delivered, but some may arrive more than once, so consumers must handle duplicates. See [[message-brokers]].
 - **At-most-once delivery** — Each message is delivered once or not at all: nothing is duplicated, but some messages may be lost. See [[message-brokers]].
@@ -155,6 +156,7 @@ alphabetical under each letter; the linter checks the format.
 - **Partition key** — The field that decides which partition, and so which machine, a record lives on, keeping related records together. See [[nosql-databases]].
 - **Paved road** — The supported, easy way to build and run software in an organization. See [[paved-roads]].
 - **Percentile (p50, p99)** — The value that a given share of measurements fall at or below. p99 latency is the time that 99% of requests finish within. See [[observability]].
+- **Policy engine** — A rule-based check outside an AI agent that inspects each action before it runs and allows it, blocks it, or asks a person. See [[agent-autonomy]].
 - **Port and adapter** — A port is an interface the core of an application defines; an adapter implements it for one specific technology. See [[hexagonal-architecture]].
 - **Pre-signed URL** — A link that grants temporary permission to upload or download one object, so files can skip your servers. See [[object-storage]].
 - **Progressive delivery** — Releasing a change to a small slice of users or traffic first, then widening it in steps with automatic checks. See [[continuous-delivery]].
