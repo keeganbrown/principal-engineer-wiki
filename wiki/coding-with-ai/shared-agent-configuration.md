@@ -33,7 +33,7 @@ The cost: shared configuration is code to maintain. Hooks can slow every edit or
 
 ## How to apply it
 
-- **Split team settings from personal ones.** Team rules go in the committed file; personal preferences and experiments go in the ignored file. Never commit secrets, and never put them in the agent's shell environment: keep a tool connection's credentials in a secrets manager or that connection's own configuration ([[agent-guardrails]]).
+- **Split team settings from personal ones.** Team rules go in the committed file; personal preferences and experiments go in the ignored file. Never commit secrets, or put them anywhere the agent can read them ([[agent-guardrails]]).
 - **Use hooks for anything that must always happen.** For example: format after edits, block edits to generated files, and run a fast lint before the agent reports it's finished. Keep each hook fast and give it a clear error message, since the agent reads that message ([[feedback-loops-for-agents]]).
 - **Save repeated workflows as commands.** If people keep typing the same multi-step prompt, save it in the repository with a name, written like a short runbook.
 - **Vet tool connections like dependencies.** Prefer official or internally built servers, pin their versions, and give each the narrowest access it needs. Tool descriptions and tool output are untrusted input — a malicious or compromised server can use them to inject instructions ([[agent-guardrails]]).
@@ -59,7 +59,7 @@ commands:
   /new-endpoint: steps for adding an endpoint, its contract test, and docs
 ```
 
-The deny rule stops the agent's file tools from opening `.env`, but a script the agent runs can still read it. Keeping secrets out of reach means not having the file in the agent's environment at all, and injecting credentials from outside it ([[agent-guardrails]]). Likewise, `make test` runs whatever code the agent writes into the tests, so allowing it is close to allowing any command — safe only inside a sandbox.
+Two of these rules are weaker than they look. The deny rule stops the agent's file tools from opening `.env`, but a script the agent runs can still read it, so the real fix is keeping the file out of the agent's environment. And allowing `make test` allows whatever the agent writes into the tests, so it's safe only inside a sandbox ([[agent-guardrails]]).
 
 The formatting complaints in review stop the week the hook is merged. Edits to generated code stop too, and the block message teaches the agent the right workflow. The cost shows up later: the format hook adds a second to every edit, and when the formatter is upgraded, a version mismatch breaks the hook for everyone until someone fixes it. The team adds the hook scripts to CI so breakage shows up in one place.
 
@@ -68,7 +68,7 @@ The formatting complaints in review stop the week the hook is merged. Edits to g
 - **Committing personal preferences.** One person's favorite permissions become everyone's. Keep the shared file to rules the team agreed on.
 - **Hook sprawl.** Ten slow hooks make every edit sluggish, and people start disabling them. Keep hooks few, fast, and focused.
 - **Installing tool connections casually.** A connection that can read your database and the internet at once recreates the *lethal trifecta* — private data, untrusted content, and a way to send data out, all in one session ([[agent-guardrails]]).
-- **Duplicating rules in three places.** If a rule is restated in the instruction file, a hook, *and* the linter, the copies drift. Define it once, in the linter config, and call that from the hook and CI.
+- **Duplicating rules in three places.** If a rule is restated in the instruction file, a hook, *and* the linter, the copies drift. Define it once, in the linter config, call that from the hook and CI, and leave the instruction file a one-line pointer.
 
 ## When it doesn't apply
 

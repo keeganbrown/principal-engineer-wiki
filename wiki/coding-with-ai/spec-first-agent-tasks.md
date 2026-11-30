@@ -37,7 +37,7 @@ The limit: planning has a cost too. For a one-line fix, a planning phase is cere
 - **Verify the facts before the design.** The exploration report is model output too, and a plan built on a misread config is still wrong. Confirm instance counts, existing services, and config yourself.
 - **Size tasks to one reviewable PR.** If the plan has six independent steps, that's six tasks. A reviewer should be able to understand a slice in one sitting.
 - **Point at examples and constraints.** "Follow the pattern in `orders/refund.py`; don't change the public API" removes whole categories of guesses.
-- **Restart instead of arguing.** If you've corrected the agent twice on the same task and it's still off, stop. Write a better spec and start a fresh session. A long session full of failed attempts often goes worse, not better; a common explanation is that everything said in the session stays in the text the agent rereads on every step (its *context*), so the failed attempts keep steering it. If the remaining work is small and you now understand it, finishing it yourself can be faster still.
+- **Restart instead of arguing.** If you've corrected the agent twice on the same task and it's still off, stop, write a better spec, and start a fresh session. Long sessions full of failed attempts often get worse: a common explanation is that the attempts stay in the text the agent rereads on every step (its *context*) and keep steering it. If what's left is small and you now understand it, finishing it yourself can be faster.
 - **Decide the design yourself on one-way doors.** Let the agent explore options for decisions that are hard to undo, but make the call yourself and record it ([[reversible-decisions]]).
 
 ## Example
