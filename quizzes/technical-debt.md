@@ -26,3 +26,12 @@
 - [ ] A prototype that quietly became production.
 
 **Why:** Disposable code doesn't need polish. The danger is prototypes that become production without anyone deciding so. See [[technical-debt]].
+
+## A team must widen an ID from 32-bit to 64-bit integers across 3,000 files, too varied for a codemod. What setup fits?
+
+- [x] A model drafts each edit, checks run, and a person reviews every change.
+- [ ] Let the model merge any change that builds, since the edits are mechanical.
+- [ ] Have the model change all 3,000 files in one commit so the switch is atomic.
+- [ ] Skip models entirely; a change this large must be written by hand.
+
+**Why:** In Google's migration reports, the model alone wasn't enough: tools found the sites, cheap checks filtered the edits, and a person reviewed every change, in batches a reviewer can read. Review speed became the limit. See [[technical-debt]].

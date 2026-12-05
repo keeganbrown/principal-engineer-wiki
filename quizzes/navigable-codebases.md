@@ -26,3 +26,12 @@
 - [ ] A framework app whose structure the team has chosen to work around.
 
 **Why:** Small codebases are navigable almost regardless of layout. Where a framework dictates structure, follow it consistently rather than fighting it. See [[navigable-codebases]].
+
+## Coding agents in a codebase keep looking up bugs named in old TODO comments that nobody asked about. What should the team do?
+
+- [x] Delete TODOs whose bugs are closed, after checking each is done.
+- [ ] Keep them; agents act only on TODOs a developer points them at.
+- [ ] Bulk-delete every TODO comment in the codebase in one change.
+- [ ] Leave them, since old TODOs are harmless notes for human readers.
+
+**Why:** In a 2026 Google analysis of its own agent logs (one firm, observational), sessions with these detours used about three-quarters more tokens. Check each TODO's intent is really done before deleting it. See [[navigable-codebases]].

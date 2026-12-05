@@ -216,6 +216,13 @@ Decided after the first full review (`reviews/2026-11-01-full-wiki.md`):
   - Bold lead-ins state what to watch, not a proven effect.
   - Re-check claims at each review; prefer principles that survive tool
     churn over tool features.
+  - Vendor accounts (`docs/sources/*-resources.md`) can show a practice
+    ("all three vendors keep a person on irreversible actions"), never an
+    effect. Say it's the vendor's own account, and keep their headline
+    numbers ("75% of new code") out of articles except to show how a
+    metric's definition changes it. Vendor research with a stated method
+    (a trial, a controlled analysis of logs) is cited like other research,
+    with its caveats plus "the authors' employer sells the tool".
 - **Concept owners.** One article explains a cross-cutting idea; the rest
   give one sentence and link:
 
@@ -238,7 +245,8 @@ Decided after the first full review (`reviews/2026-11-01-full-wiki.md`):
   | Feedback loops for agents | `feedback-loops-for-agents` |
   | Plan-first agent workflow, task sizing | `spec-first-agent-tasks` |
   | Ownership and review of agent output | `reviewing-ai-generated-code` |
-  | Agent permissions, sandboxing, prompt injection | `agent-guardrails` |
+  | Sandboxing, prompt injection, least access for agents | `agent-guardrails` |
+  | Agent permissions and approval policies, earned autonomy, AI approvers | `agent-autonomy` |
   | Dev containers, environment as code | `reproducible-dev-environments` |
   | Hooks, reusable commands, tool connections (MCP) | `shared-agent-configuration` |
   | Unattended agent runs: stop condition, budget, handoff | `feedback-loops-for-agents` (sandboxing them: `agent-guardrails`) |

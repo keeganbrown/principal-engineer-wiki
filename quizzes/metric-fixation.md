@@ -26,3 +26,12 @@
 - [ ] When engineers are rewarded individually for moving it.
 
 **Why:** A latency budget is mostly moved by improving latency. Even so it gets gamed at the edges, so define it tightly (the slowest 1%, measured from the user's side) and audit how it's collected. See [[metric-fixation]].
+
+## Two companies report that AI writes 30% and 70% of their new code. What should you ask before comparing them?
+
+- [x] What each counts in the total, such as whether pasted code is included.
+- [ ] Which company has the larger engineering team and the bigger codebase.
+- [ ] Whether both were measured in the same quarter; that settles it.
+- [ ] Nothing; a higher share of AI-written code means the tools work better.
+
+**Why:** The same month at Google reads 28.7% or 70.6% depending on whether pasted code counts in the denominator. Ask what's counted before comparing; a matching time period doesn't fix a different definition. See [[metric-fixation]].

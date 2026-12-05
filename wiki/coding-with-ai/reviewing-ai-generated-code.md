@@ -20,8 +20,8 @@ Two rules follow:
 
 ## Why it matters
 
-- **Watch review for a bottleneck.** In a 2026 Harvard working paper (655 firms, observational, not yet peer reviewed), code waited about 60% longer for a reviewer after firms added coding agents on top of AI assistants (tools that suggest code as you type), and drew about 39% more comments per change. The authors read this as a sign that submitted code got worse.
-- **Watch what humans stop reading.** In a 2026 Carnegie Mellon and Stanford observational study of one firm told to double its output, each reviewer's load doubled. Automated review grew from 19% to 84% of PRs, while the share that got a substantive human review fell from 39% to 21%. Neither study detected more bug reports or reverts in the short term, though the Harvard estimate is too imprecise to rule out a rise, the single-firm result is only suggestive, and missed defects can surface later ([[adopting-coding-agents]]).
+- **Watch review for a bottleneck.** In a 2026 Harvard working paper by Chen and Stratton (655 firms, observational, not yet peer reviewed), code waited about 60% longer for a reviewer after firms added coding agents on top of AI assistants (tools that suggest code as you type), and drew about 39% more comments per change. The authors read this as a sign that submitted code got worse.
+- **Watch what humans stop reading.** In a 2026 Carnegie Mellon and Stanford observational study of one firm told to double its output, each reviewer's load doubled. Automated review grew from 19% to 84% of PRs, while the share that got a substantive human review fell from 39% to 21%. Neither study detected more bug reports or reverts in the short term. But the Harvard estimate is too imprecise to rule out a rise, the single-firm result is only suggestive, and missed defects surface later ([[adopting-coding-agents]]).
 - **Plausible errors slip past skimming.** Invented functions, wrong edge-case handling, and tests that check the wrong thing all read fluently.
 - **Ownership keeps knowledge in the team.** If nobody understands the code that was merged, nobody can debug it at 3 a.m.
 
@@ -48,7 +48,7 @@ An engineer asks an agent to "add pagination to the orders endpoint." The PR arr
 
 The reviewer starts with intent and checks it against the ticket. The ticket says *cursor* pagination: each page returns a marker, such as the last order's ID, and the next request starts after it. With page numbers, each new order shifts every row, so pages skip or repeat. The agent built page numbers; the tests pass because they never write while paging.
 
-Reading further, the reviewer finds two more issues. The agent raised the maximum page size from 100 to 1,000 in a shared config file ("to make the test simpler"). And it added a new date-parsing library although the project already has one.
+The reviewer finds two more issues. The agent raised the maximum page size from 100 to 1,000 in a shared config file ("to make the test simpler"). And it added a new date-parsing library although the project already has one.
 
 None of this would fail CI. The fix takes an hour; finding it in production would take much longer. The cost is review time, and the team accepts it: they cap agent PRs at about 400 changed lines so reviews like this stay possible, and for a quarter track bugs found after merge and reverts on agent PRs to check the cap works.
 

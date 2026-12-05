@@ -15,7 +15,7 @@ A **coding agent** is an AI tool that reads code, runs commands, and edits files
 
 **Guardrails** are the limits placed *around* the agent, so that its mistakes stay small. They come in two layers that do different jobs:
 
-- **Permissions** — decide what the agent is allowed to *try*: which commands run without asking, which need your approval, which are denied.
+- **Permissions** — decide what the agent is allowed to *try*: which commands run without asking, which need your approval, which are denied ([[agent-autonomy]]).
 - **Sandboxing** — limits what an attempt can *reach*: which files it can see, which network hosts it can call. If something tricks the agent into trying something bad, the sandbox stops it from working.
 
 The key threat is **prompt injection**: text in the agent's input — a README, an issue comment, a web page, a dependency's docs — that the model reads as instructions. Simon Willison coined the term in 2022; in 2025 he named the **lethal trifecta**: an agent with access to private data, exposure to untrusted content, and a way to send data out (a web request, a pushed commit, a comment on a public issue) can be tricked into leaking that data. Remove any one of the three and the leak path closes.
@@ -28,12 +28,11 @@ The key threat is **prompt injection**: text in the agent's input — a README, 
 
 ## How to apply it
 
-- **Start restrictive and widen on evidence.** Allow read-only commands and your test and lint commands by default. Require approval for anything that installs, deletes, pushes, or deploys. Widen only when the approval requests are clearly noise. Allowing `make test` means allowing anything the agent puts in the tests or the Makefile, so the allow list only reduces interruptions; the sandbox is what limits damage.
+- **Start restrictive and widen on evidence.** Let reads, tests, and linters run; ask before installs, deletes, pushes, and deploys ([[agent-autonomy]] covers the policy, [[shared-agent-configuration]] where it lives). Allowing `make test` allows anything the agent puts in the tests, so an allowlist only cuts prompts; the sandbox limits damage.
 - **Run unattended agents in a sandbox.** Fully autonomous runs belong in a container or virtual machine that sees only the repository, with no production credentials and only the network access the task needs. A container shares the host's kernel, so it isolates less than a virtual machine: never mount the Docker socket into it, and prefer a virtual machine for untrusted content. Give it a stop condition too ([[feedback-loops-for-agents]]).
 - **Break the trifecta deliberately.** If the agent must read untrusted content, keep secrets out of its environment *or* cut its outbound network. This is hard: for most coding agents the private repository *is* the private data, and an allowlisted host such as a package registry can still carry data out. Treat a network allowlist as narrowing the leak path, not closing it, and keep what's at stake small.
-- **Keep production credentials away from agents.** Agents work against development and test environments. Changes reach production through the same reviewed pipeline as human changes ([[continuous-delivery]]).
+- **Never let the agent hold a secret.** Keep credentials in a secrets manager and inject each one outside the agent, only into the step that needs it ([[secrets-management]]). A proxy outside the sandbox adds the token to a git push, and a tool connection keeps its own credentials; Anthropic describes this setup for its own agents. A deny rule on a secrets file isn't enough, and neither is an environment variable: a script the agent runs can read both. Agents work against development and test environments; changes reach production through the same reviewed pipeline as human changes ([[continuous-delivery]]).
 - **Make tests safe to run by anyone, including an agent.** Code that deletes files, runs shell commands, or calls paid APIs gets a **fake** or **spy** in tests — a stand-in that records the call instead of doing it ([[hexagonal-architecture]]).
-- **Check permission settings into the repository.** Team-wide allow and deny rules belong in version control, reviewed like code, so every engineer's agent has the same limits ([[shared-agent-configuration]]).
 - **Keep an audit trail.** Log what agents ran and changed, especially in shared or continuous integration (CI) environments, so you can reconstruct what happened.
 
 ## Example
@@ -52,10 +51,9 @@ Each has a cost: the port is one more abstraction, the sandbox blocks some tools
 
 ## Common traps
 
-- **Approving every prompt on autopilot.** By the fiftieth "allow this command?" people click yes unread; fix the allow list.
+- **Approving every prompt on autopilot.** By the fiftieth "allow this command?" people click yes unread; fix the policy ([[agent-autonomy]]).
 - **Running "skip all permissions" mode on your laptop.** In that mode the agent runs every command without asking. Full autonomy is reasonable inside a disposable sandbox and reckless on a machine with your credentials.
 - **Trusting the agent to spot injection.** Models resist injected instructions better each year, but none does so reliably. Design as if the injection works.
-- **Secrets in the agent's environment variables.** Anything in the agent's shell environment can end up in its output, logs, or requests. Credentials for a tool connection belong in that tool's process or a secrets manager, where the agent can use the tool without reading the token ([[shared-agent-configuration]], [[secrets-management]]).
 - **Guardrails only on laptops.** Agents in CI pipelines, review bots, and scheduled jobs need the same limits, often stricter, because nobody is watching them live.
 
 ## When it doesn't apply
@@ -65,6 +63,7 @@ A disposable environment with nothing valuable in it — a fresh container, a sc
 ## Related
 
 - [[agent-instruction-files]] — for advice; guardrails are for rules that must hold.
+- [[agent-autonomy]] — which actions run freely, ask, or are blocked, and how that widens.
 - [[hexagonal-architecture]] — ports make destructive operations swappable for fakes in tests.
 - [[reviewing-ai-generated-code]] — the human check on what the agent produced.
 - [[paved-roads]] — a shared, pre-configured sandbox is the easy, safe default.

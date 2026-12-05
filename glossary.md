@@ -11,6 +11,7 @@ alphabetical under each letter; the linter checks the format.
 - **Aggregate** — In domain-driven design, a cluster of objects that is changed as one unit through a single root object, which enforces the rules. See [[domain-driven-design]].
 - **Antipattern** — A common response to a problem that looks reasonable but reliably makes things worse, with a known better alternative. See [[big-ball-of-mud]] for the classic example.
 - **API gateway** — One entry point in front of many services that handles routing, authentication, and rate limits for them. See [[strangler-fig]].
+- **Approval policy** — Which of a coding agent's actions run freely, which ask first, and which are blocked, sorted by how far each reaches and how hard it is to undo. See [[agent-autonomy]].
 - **Architecture decision record (ADR)** — A short document that records one decision, its context, and its consequences. See [[architecture-decision-records]].
 - **At-least-once delivery** — Every message is delivered, but some may arrive more than once, so consumers must handle duplicates. See [[message-brokers]].
 - **At-most-once delivery** — Each message is delivered once or not at all: nothing is duplicated, but some messages may be lost. See [[message-brokers]].
@@ -43,6 +44,7 @@ alphabetical under each letter; the linter checks the format.
 - **Characterization test** — A test that records what existing code actually does, odd parts included, so changes don't silently lose behavior. See [[test-driven-development]].
 - **CI/CD** — Continuous integration (merging and testing changes often, automatically) and continuous delivery or deployment (keeping every change releasable, or releasing it automatically). See [[continuous-delivery]].
 - **Circuit breaker** — A wrapper that stops calling a failing dependency for a while, so callers fail fast instead of waiting. See [[circuit-breaker]].
+- **Codemod** — A scripted, rule-based rewrite that applies the same code change across many files; you review the rule rather than every edit. See [[technical-debt]].
 - **Coding agent** — An AI tool that reads code, runs commands, and edits files in a loop toward a goal. See [[agent-instruction-files]].
 - **Cohesion** — How closely the parts of one module belong together. High cohesion is good. See [[coupling-and-cohesion]].
 - **Compensating action** — A step that undoes the business effect of an earlier step, such as a refund for a charge. See [[saga-pattern]].
@@ -155,6 +157,7 @@ alphabetical under each letter; the linter checks the format.
 - **Partition key** — The field that decides which partition, and so which machine, a record lives on, keeping related records together. See [[nosql-databases]].
 - **Paved road** — The supported, easy way to build and run software in an organization. See [[paved-roads]].
 - **Percentile (p50, p99)** — The value that a given share of measurements fall at or below. p99 latency is the time that 99% of requests finish within. See [[observability]].
+- **Policy engine** — A rule-based check outside an AI agent that inspects each action before it runs and allows it, blocks it, or asks a person. See [[agent-autonomy]].
 - **Port and adapter** — A port is an interface the core of an application defines; an adapter implements it for one specific technology. See [[hexagonal-architecture]].
 - **Pre-signed URL** — A link that grants temporary permission to upload or download one object, so files can skip your servers. See [[object-storage]].
 - **Progressive delivery** — Releasing a change to a small slice of users or traffic first, then widening it in steps with automatic checks. See [[continuous-delivery]].
@@ -185,6 +188,7 @@ alphabetical under each letter; the linter checks the format.
 - **Second-system effect** — Fred Brooks's observation that a designer's second system tends to be over-designed, carrying every idea held back from the first. See [[big-bang-rewrite]].
 - **Secrets management** — Storing, delivering, scoping, and rotating credentials so they stay out of code, images, and logs. See [[secrets-management]].
 - **Separation of concerns** — Splitting a system into parts that each handle one kind of job. See [[separation-of-concerns]].
+- **Shadow mode** — Running a new system or reviewer alongside the old one on real input, comparing results, without letting it act. See [[strangler-fig]].
 - **Sharding** — Splitting data across several databases by key, so that each holds a part. See [[relational-databases]].
 - **Single point of failure (SPOF)** — A component whose failure takes the whole system down. See [[load-balancers-and-cdns]].
 - **SLI, SLO, SLA** — Service level indicator (what you measure, such as success rate), objective (the target, such as 99.9%), and agreement (the promise to customers, with consequences if broken). See [[service-level-objectives]].

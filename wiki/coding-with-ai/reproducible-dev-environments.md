@@ -15,13 +15,12 @@ tags: [ai, coding-agents, developer-experience, dev-containers, onboarding]
 
 That used to be mainly an onboarding win. With **coding agents** — AI tools that read code, run commands, and edit files in a loop toward a goal — it matters more. An agent can't ask a colleague why the build fails on its machine. It reads the error, guesses, and may "fix" your code to work around a broken environment.
 
-A reproducible environment also gives you a natural sandbox. If the whole environment is a container, you can run the agent inside a throwaway copy where the repository is the only part of your machine it can see, away from your home directory and credentials.
+It also gives you the easiest sandbox to build. Isolating an agent is hard on a hand-built laptop; when the environment is already a container, you can run the agent in a throwaway copy that sees only the repository, away from your home directory and credentials ([[agent-guardrails]]).
 
 ## Why it matters
 
 - **Agents fail on environment problems in confusing ways.** A missing tool shows up as a strange test failure, and the agent may rewrite working code to get around it. The same environment everywhere removes a whole class of false failures.
 - **Local runs and continuous integration (CI) agree.** If CI builds from the same definition, "passes locally, fails in CI" mostly disappears — for humans and agents.
-- **It's the easiest path to a sandbox.** Isolating an agent is hard on a hand-built laptop and easy when the environment is already a container ([[agent-guardrails]]).
 - **New people and new agents start fast.** Day one becomes "open the repository and run one command."
 
 The cost: containers add a layer to learn and debug, can be slow on some laptops, and need upkeep as dependencies change. A fresh container also has to reinstall tools, so first starts are slower unless you cache them. And if laptops and CI use different processor architectures (arm64 and amd64), the "same" image is really two builds; build and test both, or identical environments will quietly differ.
@@ -33,7 +32,7 @@ The cost: containers add a layer to learn and debug, can be slow on some laptops
 - **Use one entry point.** `make setup` or "open in container" should produce a working environment with no extra steps. If a step needs a wiki page, script it.
 - **Build CI from the same definition.** That keeps local and CI checks honest with each other ([[feedback-loops-for-agents]]).
 - **Make services local and fake by default.** Databases and queues run in containers next to the code; external APIs use fakes or sandboxes. Real credentials stay out of the definition.
-- **Have a locked-down profile for agents.** Same image, but with only the repository mounted, no personal credentials, and outbound network limited to what builds need, such as the package registry. That narrows the leak path; it doesn't close it, since a registry can still carry data out ([[agent-guardrails]]). Never mount the Docker socket or host credentials into the agent's container: containers share the host's kernel, and the socket gives root on the host.
+- **Have a locked-down profile for agents.** Same image, but with only the repository mounted, no personal credentials, and outbound network limited to what builds need, such as the package registry. Never mount the Docker socket into it, since that gives root on the host. [[agent-guardrails]] covers what this profile does and doesn't stop.
 - **Cache what's slow.** Prebuilt images or cached dependency folders keep a fresh environment fast enough that people actually use it.
 
 ## Example
@@ -48,7 +47,7 @@ Within a week, environment-related test failures drop to near zero, and unattend
 
 - **A definition nobody uses.** If the container is slower or more annoying than the hand setup, people quietly skip it and it rots. Make it the fastest path, not just the official one.
 - **Floating versions.** An unpinned base image changes underneath you, and the environment stops being reproducible.
-- **Credentials baked in.** Tokens in the image or the environment file get copied everywhere the image goes. Inject secrets at run time, and not at all for agent runs where possible ([[secrets-management]]).
+- **Credentials baked in.** Tokens in the image or the environment file get copied everywhere the image goes. Inject secrets at run time, and never into an agent's environment ([[secrets-management]], [[agent-guardrails]]).
 - **Treating the container as a complete sandbox.** A container with your cloud credentials and open network access is reproducible, not safe. Isolation depends on what you mount and allow.
 - **Environment changes outside review.** "I just installed it in my container" recreates the drift you were trying to remove.
 

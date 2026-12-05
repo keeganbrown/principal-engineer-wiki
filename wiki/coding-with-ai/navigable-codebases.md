@@ -35,6 +35,7 @@ The limit: no structure makes a large system obvious. Navigability lowers the co
 - **Mark generated and frozen code.** A header comment and a folder name like `gen/` stop agents from editing files that will be overwritten. Back it with a check or a hook so the rule holds ([[shared-agent-configuration]]).
 - **Leave one good example of each common change.** A clean reference endpoint, migration, or test shows the house style better than a page of rules.
 - **Delete dead code.** Unused modules look exactly like live ones to an agent. Commented-out code and stale feature flags are traps. Confirm the code really is dead first, with usage data or a logged tombstone, because reflection, scheduled jobs, and external callers hide.
+- **Clear out stale TODOs.** Agents sometimes chase bugs named in old TODO comments, unasked, often bugs already closed. A 2026 Google analysis of its own agent logs (Saccone and Garikapati; one firm, observational; the authors' employer sells coding agents) found this in under 1% of sessions, but those sessions used about three-quarters more *tokens* (the units of text a model reads and writes, which set cost and fill its context window). Their fix had agents find obsolete TODOs, check the bug and file history, and propose deletions; reviewers accepted over 95%. A closed bug isn't always a fixed one (won't-fix, duplicates), so check the code change happened before deleting.
 
 ## Example
 

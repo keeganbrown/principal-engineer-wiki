@@ -143,6 +143,7 @@ Working well with coding agents, as an engineer and as a team. The research here
 **For the team**
 - [[adopting-coding-agents]] — Shared norms, peer-led rollout, and outcome metrics.
 - [[agent-guardrails]] — Least access, sandboxes, and assuming input can lie.
+- [[agent-autonomy]] — What runs freely, what asks first, what's blocked, and how trust is earned.
 
 **Setting up the codebase**
 - [[agent-instruction-files]] — A short, reviewed briefing the agent rereads every session.

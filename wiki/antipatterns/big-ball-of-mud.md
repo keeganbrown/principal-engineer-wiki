@@ -34,7 +34,7 @@ Spotting it:
 Climbing out:
 
 - **Draw the boundaries you want, then enforce one.** Pick a domain with clear edges, give it a public interface, and add a build check that fails on imports of its internals ([[modular-monolith]]). Expect the first features in that area to slow down, and agree that with product up front.
-- **Stop the bleeding before cleaning up.** A rule that blocks *new* violations is worth more than a plan to fix old ones. Record existing violations in an allow list and shrink it over time.
+- **Stop the bleeding before cleaning up.** A rule that blocks *new* violations is worth more than a plan to fix old ones. Record existing violations in an allowlist and shrink it over time.
 - **Watch for the next mud pile.** Teams blocked by a boundary check often create a `shared/` or `common/` folder to get around it. Review what goes in there.
 - **Move code toward its data.** Logic that reads a domain's tables belongs inside that domain ([[coupling-and-cohesion]]).
 - **Refactor where you're already working.** Improve the module the next feature touches, not the whole system at once ([[technical-debt]]).
@@ -43,9 +43,9 @@ Climbing out:
 
 An online shop's `utils/` folder has 140 files. Checkout, catalog, and email all import from it, and `utils/pricing.js` reads the `orders` table directly. A team tries to change how discounts round, and three unrelated tests fail in the email module.
 
-They don't rewrite. They create a `pricing` module with one public function, `quote(cart)`, and add a lint rule: nothing outside `pricing/` may import its internals. The rule starts with 37 known violations in an allow list. Each sprint, the team that touches a violating file fixes it.
+They don't rewrite. They create a `pricing` module with one public function, `quote(cart)`, and add a lint rule: nothing outside `pricing/` may import its internals. The rule starts with 37 known violations in an allowlist. Each sprint, the team that touches a violating file fixes it.
 
-The hard part is the allow list. Without a deadline it becomes permanent, and new code copies the old violations because "it's done that way already." The team reviews the count monthly and refuses to add entries. After two quarters it's down to four, and discount changes no longer surprise the email team.
+The hard part is the allowlist. Without a deadline it becomes permanent, and new code copies the old violations because "it's done that way already." The team reviews the count monthly and refuses to add entries. After two quarters it's down to four, and discount changes no longer surprise the email team.
 
 ## Common traps
 
