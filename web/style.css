@@ -490,7 +490,9 @@ a.wikilink:hover { background-size: 100% 100%; background-image: linear-gradient
   padding: 10px 16px; border-radius: 999px; font-size: 15px;
   background: var(--text); color: var(--bg); box-shadow: var(--shadow);
 }
-.toast .button { padding: 6px 12px; font-size: 14px; }
+/* The toast inverts the page colours, so its button must invert back or it
+   inherits the toast's text colour on top of the page surface (unreadable). */
+.toast .button { padding: 6px 12px; font-size: 14px; background: var(--bg); color: var(--text); border-color: transparent; }
 @media (min-width: 760px) { .toast { bottom: 16px; } }
 
 .noscript, .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
